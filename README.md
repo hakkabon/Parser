@@ -432,3 +432,19 @@ This is the sequence `CYK-Parser`, `RNGLR-Parser`, and `Earley-Parser` all follo
 | `RNGLR-Parser` | `GrammarSlot` | reuses its existing LR-item type; keeps its own richer `SPPFGraphviz.swift` |
 | `Earley-Parser` | `NodeLabel` | engine-owned label; the original source this module was extracted from |
 | `Earley-TableParser` | `NodeLabel` | data model aligned to this module; not yet wired up to `DeterministicParser`/`GeneralizedParser` (no facade type exists yet — see that package's own notes) |
+
+## Recovery source mapping
+
+`ParseRecoverySourceMap` replays portable `RecoveryEdit` scripts whose positions
+refer to the evolving repaired stream. It publishes original token indices for
+survivors, nil identities and zero-width anchors for synthetic insertions, and
+original-source ranges for each edit. Engines can therefore build recovered
+forests and diagnostics from one coordinate convention.
+
+`sourceRange(leftExtent:rightExtent:)` maps forest token extents to UTF-16 source
+envelopes; `originalTokenExtent(leftExtent:rightExtent:)` gives surviving original
+index envelopes. Neither claims that the enclosed text is unchanged: deleted
+tokens may lie inside, and different insertion anchors may enclose deleted text.
+An all-synthetic extent has no original token identity. Invalid replay indices
+and non-monotonic original ranges throw errors. This facility is independent of
+any language kit or editor.

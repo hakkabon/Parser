@@ -1,12 +1,21 @@
 {
   "pins" : [
     {
+      "identity" : "grammar",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/Grammar.git",
+      "state" : {
+        "revision" : "f1a463faaa9d7ab23524a1168d20de460a36714d",
+        "version" : "0.9.1"
+      }
+    },
+    {
       "identity" : "grammardiagram",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hakkabon/GrammarDiagram.git",
       "state" : {
-        "revision" : "dc17ab061a1614ba0692be06aa69043b45bbbcd4",
-        "version" : "0.1.0"
+        "revision" : "3da929c9ee5317f04833d325a9d55850a1f42499",
+        "version" : "0.1.1"
       }
     },
     {
@@ -16,6 +25,15 @@
       "state" : {
         "revision" : "71a0bf3fa9f2bfe3399ba10ffd2b33eb4826c989",
         "version" : "0.1.0"
+      }
+    },
+    {
+      "identity" : "incremental-parsing",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/Incremental-Parsing.git",
+      "state" : {
+        "revision" : "d4995a0efaa386b7e678118d4ab747aaf089b2d0",
+        "version" : "0.33.0"
       }
     },
     {
