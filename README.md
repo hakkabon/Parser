@@ -448,3 +448,18 @@ tokens may lie inside, and different insertion anchors may enclose deleted text.
 An all-synthetic extent has no original token identity. Invalid replay indices
 and non-monotonic original ranges throw errors. This facility is independent of
 any language kit or editor.
+
+
+## Native syntax inspection
+
+`ParseSyntaxInspectionSession` is an optional query for consumers of an existing
+analysis session. `ParseSyntaxInspection` projects a portable native forest through
+`ParseRecoverySourceMap`, preserving ambiguity, recovered/partial coverage,
+missing-token anchors and removed-source ranges. It hides unambiguous SPPF
+plumbing, bounds expansion and marks cycles/truncation. This is a read-only forest
+outline, not another AST implementation or a choice of one ambiguous derivation.
+Token text callbacks use original token indices, never repaired-stream indices.
+Grammar producers can supply generated nonterminal metadata to hide lowering
+helpers without guessing label prefixes; authored empty rules remain visible.
+See [the implementation](Sources/Parser/ParseSyntaxInspection.swift). No editor
+or language-kit dependencies are introduced. This additive API is available in 0.12.3.
