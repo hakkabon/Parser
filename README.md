@@ -86,6 +86,9 @@ targets: [
 
 Parser 0.3 also provides a versioned, engine-neutral result for conformance tests, engine comparison, forest exploration, and semantic replay. It preserves Grammar's stable production identities while keeping LR states, Earley chart entries, and other algorithm internals in their owning packages.
 
+Shared language-kit CST and recovery projection ownership is documented in
+[Language recovery projection](Docs/LanguageRecoveryProjection.md).
+
 ## Parser operational contract
 
 Parser 0.4 adds `ParseOperationalSnapshot`, complementing the semantic result
