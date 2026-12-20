@@ -466,3 +466,13 @@ Grammar producers can supply generated nonterminal metadata to hide lowering
 helpers without guessing label prefixes; authored empty rules remain visible.
 See [the implementation](Sources/Parser/ParseSyntaxInspection.swift). No editor
 or language-kit dependencies are introduced. This additive API is available in 0.12.3.
+
+### Parser reuse evidence
+
+`LanguageParserReuseMetrics.incrementalEvidence(totalTokenCount:)` projects the
+generic parser counters into Incremental-Parsing's operational evidence contract.
+Tokens and syntax nodes remain separate dimensions. The caller supplies a token
+total consistent with its reuse counter's EOF convention. Execution strategy
+follows the metrics' `incremental` flag; measurement strategy labels remain nil.
+Native LR and Earley runtimes continue to publish their own engine-specific
+measurements. PL/0 uses this shared method through its public metrics alias.
