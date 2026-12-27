@@ -1,5 +1,6 @@
 import Foundation
 import Grammar
+import IncrementalParsing
 
 /// A parser-independent description of a problem found while tokenizing,
 /// parsing, or recovering an input document.
@@ -69,6 +70,13 @@ public struct ParseDiagnostic: Error, CustomStringConvertible {
         self.productionID = productionID
         self.tokenIndex = tokenIndex
         (line, column) = source.parseLineAndColumn(at: range?.lowerBound ?? source.endIndex)
+    }
+
+    /// The explicit diagnostic span in UTF-16, measured in its original source.
+    public var utf16Range: SourceRange? {
+        guard let range else { return nil }
+        let span = NSRange(range, in: source)
+        return SourceRange(location: span.location, length: span.length)
     }
 
     public var description: String {
